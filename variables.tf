@@ -8,6 +8,10 @@ Required:
     - virtual_hub_id
 Optional:
     - virtual_network_connection_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -16,6 +20,11 @@ EOT
     peer_ip                       = string
     virtual_hub_id                = string
     virtual_network_connection_id = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
