@@ -37,11 +37,27 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.virtual_hub_bgp_connections : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.virtual_hub_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.virtual_hub_bgp_connections : (
         v.peer_asn >= 0
       )
     ])
     error_message = "must be at least 0"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.virtual_hub_bgp_connections : (
+        v.virtual_network_connection_id == null || (can(regex("^(/[^/]+/[^/]+)+$", v.virtual_network_connection_id)))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
